@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heaven on Earth Day Spa | Essenwood, Durban</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: {
+                            50: '#FAF8F5',
+                            100: '#F4EFE8',
+                            200: '#EAE0D2',
+                            300: '#DBCBB6',
+                        },
+                        sage: {
+                            50: '#F3F6F4',
+                            100: '#E3EAE5',
+                            500: '#6B8070',
+                            600: '#55685A',
+                            700: '#425246',
+                            800: '#313D34',
+                        },
+                        gold: {
+                            400: '#D4B77E',
+                            500: '#C5A059',
+                            600: '#A68341',
+                        },
+                        earth: {
+                            800: '#2E2A26',
+                            900: '#1F1C19',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle animations and utilities */
+        body {
+            background-color: #FAF8F5;
+            color: #2E2A26;
+        }
+        .glass-nav {
+            background: rgba(250, 248, 245, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(219, 203, 182, 0.4);
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Hide scrollbar for category pills on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-sage-500 selection:text-white">
+
+    <!-- ==================== 1. STICKY GLASSMORPHIC NAVIGATION ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-sage-600/10 border border-gold-500/40 flex items-center justify-center text-sage-700 group-hover:bg-sage-600 group-hover:text-white transition-colors duration-300">
+                        <i data-lucide="flower-2" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl font-semibold tracking-wide text-earth-900 leading-none">Heaven on Earth</span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gold-600 font-medium mt-1">Day Spa • Essenwood</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-earth-800/80">
+                    <a href="#packages" class="hover:text-sage-600 transition-colors">Packages</a>
+                    <a href="#treatments" class="hover:text-sage-600 transition-colors">Treatments</a>
+                    <a href="#about" class="hover:text-sage-600 transition-colors">About</a>
+                    <a href="#location" class="hover:text-sage-600 transition-colors">Hours & Location</a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center gap-2 bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium px-6 py-2.5 rounded-full shadow-sm hover:shadow transition-all duration-300">
+                        <span>Book Now</span>
+                        <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-full text-earth-800 hover:bg-sand-200/60 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-sand-50/95 backdrop-blur-md border-t border-sand-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#packages" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-earth-800 hover:bg-sand-200/60 font-medium">Spa Packages</a>
+            <a href="#treatments" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-earth-800 hover:bg-sand-200/60 font-medium">Signature Treatments</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-earth-800 hover:bg-sand-200/60 font-medium">About Us</a>
+            <a href="#location" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-earth-800 hover:bg-sand-200/60 font-medium">Hours & Location</a>
+            <div class="pt-2">
+                <button onclick="toggleMobileMenu(); openBookingModal();" class="w-full flex items-center justify-center gap-2 bg-sage-600 hover:bg-sage-700 text-white font-medium px-6 py-3.5 rounded-full shadow-sm">
+                    <span>Book Appointment</span>
+                    <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. FULL-BLEED HERO SECTION ==================== -->
+    <section class="relative min-h-[92vh] flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Image with Fallback & Warm Tranquil Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1920&q=80" 
+                onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/425246/FAF8F5?text=Heaven+on+Earth+Day+Spa';"
+                alt="Tranquil spa ambiance with warm candlelight and stones" 
+                class="w-full h-full object-cover object-center scale-105"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-earth-900/55 via-earth-900/45 to-earth-900/70"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white fade-in">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-sand-100 text-xs uppercase tracking-[0.2em] mb-6">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
+                <span>Essenwood • Durban</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.1] tracking-tight mb-6">
+                Your Sanctuary of Serenity in Essenwood
+            </h1>
+
+            <p class="text-base sm:text-lg text-sand-100/90 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+                Escape the pace of daily life at Heaven on Earth Day Spa. Indulge in holistic massages, restorative facials, and bespoke couples rituals crafted to renew body and mind.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#packages" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-white font-medium px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
+                    <span>Explore Packages</span>
+                    <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                </a>
+                <button onclick="openBookingModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/40 text-white font-medium px-8 py-4 rounded-full transition-all duration-300">
+                    <span>Book Appointment</span>
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Subtle Quick Info Bar -->
+            <div class="mt-14 pt-8 border-t border-white/20 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm text-sand-100/85">
+                <span class="flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-gold-400"></i>
+                    262 John Zikhali Rd, Essenwood
+                </span>
+                <span class="flex items-center gap-2">
+                    <i data-lucide="phone" class="w-4 h-4 text-gold-400"></i>
+                    031 207 3364
+                </span>
+                <span class="flex items-center gap-2">
+                    <i data-lucide="clock" class="w-4 h-4 text-gold-400"></i>
+                    Open 7 Days a Week
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. FEATURED SPA PACKAGES ==================== -->
+    <section id="packages" class="py-20 sm:py-28 bg-sand-100/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Curated Experiences</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-earth-900 font-medium mt-3 mb-4">Featured Spa Packages</h2>
+                <p class="text-earth-800/75 text-sm sm:text-base leading-relaxed">
+                    Thoughtfully combined therapies designed for deep restoration, complete with herbal teas and warm hospitality in our tranquil Durban sanctuary.
+                </p>
+            </div>
+
+            <!-- Packages Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Package 1: Half-Day Sanctuary -->
+                <article class="bg-white rounded-3xl overflow-hidden border border-sand-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative h-60 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/E3EAE5/313D34?text=Half-Day+Sanctuary';"
+                            alt="Half-Day Sanctuary Package" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute top-4 left-4 bg-sage-700/90 backdrop-blur-sm text-white text-xs font-medium px-3.5 py-1.5 rounded-full">
+                            Most Popular • 3 hrs
+                        </div>
+                    </div>
+                    <div class="p-7 flex flex-col flex-1">
+                        <div class="flex items-start justify-between gap-4 mb-3">
+                            <h3 class="font-serif text-2xl font-semibold text-earth-900 leading-snug">Half-Day Sanctuary Package</h3>
+                        </div>
+                        <p class="text-sm text-earth-800/70 mb-5 leading-relaxed">
+                            Our signature top-to-toe reset designed to melt away deep tension and leave your skin glowing.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-earth-800/85 mb-8 flex-1">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0 mt-0.5"></i>
+                                <span>60-min Aromatherapy Full Body Massage</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0 mt-0.5"></i>
+                                <span>60-min Hydrating Classic Facial</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0 mt-0.5"></i>
+                                <span>Spa Pedicure & Warm Herbal Foot Soak</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0 mt-0.5"></i>
+                                <span>Light Refreshments & Organic Tea</span>
+                            </li>
+                        </ul>
+                        <div class="pt-5 border-t border-sand-200 flex items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs text-earth-800/60 block">Per Guest</span>
+                                <span class="font-serif text-3xl font-semibold text-sage-700">R1 250</span>
+                            </div>
+                            <button onclick="openBookingModal('Half-Day Sanctuary Package (R1 250)')" class="bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium px-6 py-3 rounded-full transition-colors">
+                                Book Package
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Package 2: Couples Romance Ritual -->
+                <article class="bg-white rounded-3xl overflow-hidden border border-gold-500/40 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group relative">
+                    <div class="relative h-60 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/EAE0D2/2E2A26?text=Couples+Romance+Ritual';"
+                            alt="Couples Romance Ritual" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute top-4 left-4 bg-gold-500 text-white text-xs font-medium px-3.5 py-1.5 rounded-full flex items-center gap-1.5">
+                            <i data-lucide="heart" class="w-3 h-3 fill-white"></i>
+                            <span>For Two • 2.5 hrs</span>
+                        </div>
+                    </div>
+                    <div class="p-7 flex flex-col flex-1">
+                        <h3 class="font-serif text-2xl font-semibold text-earth-900 leading-snug mb-3">Couples Romance Ritual</h3>
+                        <p class="text-sm text-earth-800/70 mb-5 leading-relaxed">
+                            Share an intimate, restorative escape side by side in our private candlelit couples suite.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-earth-800/85 mb-8 flex-1">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                                <span>60-min Side-by-Side Swedish or Hot Stone Massage</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                                <span>30-min Indian Head & Scalp Massage</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                                <span>30-min Express Glow Facial each</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                                <span>Sparkling Juice & Fruit Platter for Two</span>
+                            </li>
+                        </ul>
+                        <div class="pt-5 border-t border-sand-200 flex items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs text-earth-800/60 block">Per Couple</span>
+                                <span class="font-serif text-3xl font-semibold text-sage-700">R1 890</span>
+                            </div>
+                            <button onclick="openBookingModal('Couples Romance Ritual (R1 890)', 2)" class="bg-gold-500 hover:bg-gold-600 text-white text-sm font-medium px-6 py-3 rounded-full transition-colors">
+                                Book Ritual
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Package 3: Signature Full Body & Head Massage -->
+                <article class="bg-white rounded-3xl overflow-hidden border border-sand-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative h-60 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/E3EAE5/313D34?text=Signature+Massage';"
+                            alt="Signature Full Body and Head Massage" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute top-4 left-4 bg-earth-900/75 backdrop-blur-sm text-white text-xs font-medium px-3.5 py-1.5 rounded-full">
+                            Deep Calm • 90 mins
+                        </div>
+                    </div>
+                    <div class="p-7 flex flex-col flex-1">
+                        <h3 class="font-serif text-2xl font-semibold text-earth-900 leading-snug mb-3">Signature Full Body & Head Massage</h3>
+                        <p class="text-sm text-earth-800/70 mb-5 leading-relaxed">
+                            Our renowned rhythmic massage combining warm botanical oils with soothing scalp therapy.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-earth-800/85 mb-8 flex-1">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0 mt-0.5"></i>
+                                <span>60-min Customized Full Body Massage</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0 mt-0.5"></i>
+                                <span>30-min Tension-Relief Indian Head Massage</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0 mt-0.5"></i>
+                                <span>Choice of Warm Lavender or Eucalyptus Oil</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0 mt-0.5"></i>
+                                <span>Complimentary Herbal Infusion</span>
+                            </li>
+                        </ul>
+                        <div class="pt-5 border-t border-sand-200 flex items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs text-earth-800/60 block">Per Guest</span>
+                                <span class="font-serif text-3xl font-semibold text-sage-700">R720</span>
+                            </div>
+                            <button onclick="openBookingModal('Signature Full Body & Head Massage (R720)')" class="bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium px-6 py-3 rounded-full transition-colors">
+                                Book Package
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SIGNATURE TREATMENTS MENU ==================== -->
+    <section id="treatments" class="py-20 sm:py-28 bg-sand-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Treatment Menu</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-earth-900 font-medium mt-3 mb-4">Signature Treatments</h2>
+                <p class="text-earth-800/75 text-sm sm:text-base leading-relaxed">
+                    Select from our individual therapies tailored to your unique wellness needs. All prices include VAT and warm herbal refreshments.
+                </p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="flex items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-2 mb-12">
+                <button data-category="All" class="filter-tab active whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-sage-600 text-white shadow-sm">
+                    All
+                </button>
+                <button data-category="Massage" class="filter-tab whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-earth-800 border border-sand-200 hover:border-sage-500">
+                    Massage
+                </button>
+                <button data-category="Facials" class="filter-tab whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-earth-800 border border-sand-200 hover:border-sage-500">
+                    Facials
+                </button>
+                <button data-category="Body & Hands/Feet" class="filter-tab whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-earth-800 border border-sand-200 hover:border-sage-500">
+                    Body & Hands/Feet
+                </button>
+            </div>
+
+            <!-- Dynamic Treatments Grid (Populated via JS) -->
+            <div id="treatments-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Items injected by JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 6. ABOUT & WHY CHOOSE US ==================== -->
+    <section id="about" class="py-20 sm:py-28 bg-sage-800 text-sand-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Image Collage -->
+                <div class="lg:col-span-5 relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+                        <img 
+                            src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/900x1000/313D34/FAF8F5?text=Heaven+on+Earth+Sanctuary';"
+                            alt="Calm spa treatment room with essential oils" 
+                            class="w-full h-[460px] object-cover"
+                        >
+                    </div>
+                    <!-- Floating Stat Badge -->
+                    <div class="absolute -bottom-6 -right-4 sm:right-6 bg-sand-50 text-earth-900 rounded-2xl p-5 shadow-xl max-w-[210px]">
+                        <div class="flex items-center gap-2 text-gold-600 mb-1">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                            <span class="font-serif text-xl font-semibold">Serene Retreat</span>
+                        </div>
+                        <p class="text-xs text-earth-800/75 leading-relaxed">
+                            Tucked away in the leafy heart of Essenwood, Durban.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="lg:col-span-7">
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold-400 font-semibold">Our Philosophy</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-medium leading-tight mt-3 mb-6">
+                        A Calm Haven Where Time Slows Down
+                    </h2>
+                    <p class="text-sand-100/85 text-base leading-relaxed mb-10 max-w-2xl">
+                        At Heaven on Earth Day Spa, we believe true wellness begins with unhurried care. From the gentle aroma of botanical oils as you step through our doors on John Zikhali Road to the intuitive touch of our therapists, every detail is designed to restore harmony to your body, mind, and spirit.
+                    </p>
+
+                    <!-- Why Choose Us Pillars -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                            <div class="w-10 h-10 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center mb-3">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-medium text-white mb-1.5">Tranquil Atmosphere</h3>
+                            <p class="text-sm text-sand-100/75 leading-relaxed">
+                                Soft candlelight, soothing soundscapes, and thoughtfully styled private rooms for undisturbed relaxation.
+                            </p>
+                        </div>
+
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                            <div class="w-10 h-10 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center mb-3">
+                                <i data-lucide="hand-heart" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-medium text-white mb-1.5">Experienced Therapists</h3>
+                            <p class="text-sm text-sand-100/75 leading-relaxed">
+                                Dedicated, qualified therapists who personalize pressure, technique, and aromas to suit you.
+                            </p>
+                        </div>
+
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                            <div class="w-10 h-10 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center mb-3">
+                                <i data-lucide="leaf" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-medium text-white mb-1.5">Botanical Products</h3>
+                            <p class="text-sm text-sand-100/75 leading-relaxed">
+                                Nourishing natural oils and gentle skincare formulations selected for lasting radiance.
+                            </p>
+                        </div>
+
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5">
+                            <div class="w-10 h-10 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center mb-3">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-medium text-white mb-1.5">Extended Hours</h3>
+                            <p class="text-sm text-sand-100/75 leading-relaxed">
+                                Open late until 8:00 PM Thursday through Saturday, plus peaceful Sunday sessions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT, HOURS & LOCATION FOOTER ==================== -->
+    <footer id="location" class="bg-sand-100 border-t border-sand-200 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-sand-200/90">
+                
+                <!-- Brand Column -->
+                <div class="md:col-span-4 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-sage-600 text-white flex items-center justify-center">
+                            <i data-lucide="flower-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl font-semibold text-earth-900 block leading-none">Heaven on Earth</span>
+                            <span class="text-[10px] uppercase tracking-[0.25em] text-gold-600 font-medium">Day Spa</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-earth-800/75 leading-relaxed max-w-sm">
+                        Your sanctuary of serenity in Essenwood, Durban. Experience restorative massages, glowing facials, and bespoke spa packages crafted just for you.
+                    </p>
+                    <button onclick="openBookingModal()" class="inline-flex items-center gap-2 bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium px-6 py-3 rounded-full shadow-sm transition-colors">
+                        <span>Request a Booking</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Visit & Contact Column -->
+                <div class="md:col-span-4 space-y-5">
+                    <h3 class="font-serif text-2xl font-semibold text-earth-900">Visit & Contact</h3>
+                    <div class="space-y-4 text-sm text-earth-800/85">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-white border border-sand-200 flex items-center justify-center text-sage-600 shrink-0 mt-0.5">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-earth-900">Address</p>
+                                <p>262 John Zikhali Rd, Essenwood<br>Durban, 4001</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-white border border-sand-200 flex items-center justify-center text-sage-600 shrink-0 mt-0.5">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-earth-900">Phone</p>
+                                <a href="tel:0312073364" class="hover:text-sage-600 transition-colors font-medium">031 207 3364</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Opening Hours Column -->
+                <div class="md:col-span-4 space-y-5">
+                    <h3 class="font-serif text-2xl font-semibold text-earth-900">Opening Hours</h3>
+                    <div class="bg-white rounded-2xl border border-sand-200 p-5 space-y-3 text-sm">
+                        <div class="flex items-center justify-between border-b border-sand-100 pb-2.5">
+                            <span class="text-earth-800/80">Monday – Wednesday</span>
+                            <span class="font-medium text-earth-900">9:00 AM – 6:00 PM</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-sand-100 pb-2.5">
+                            <span class="text-earth-800/80">Thursday – Saturday</span>
+                            <span class="font-medium text-sage-700">9:00 AM – 8:00 PM</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-earth-800/80">Sunday</span>
+                            <span class="font-medium text-earth-900">10:00 AM – 5:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-earth-800/60">
+                <p>© <span id="current-year"></span> Heaven on Earth Day Spa. All rights reserved.</p>
+                <p>262 John Zikhali Rd, Essenwood, Durban, 4001 • 031 207 3364</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 5. INTERACTIVE BOOKING REQUEST MODAL ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+        <!-- Backdrop -->
+        <div onclick="closeBookingModal()" class="absolute inset-0 bg-earth-900/60 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Card -->
+        <div class="relative bg-sand-50 rounded-3xl shadow-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto border border-sand-200 fade-in">
+            
+            <!-- Modal Header -->
+            <div class="sticky top-0 bg-sand-50/95 backdrop-blur-sm px-6 sm:px-8 pt-6 pb-4 border-b border-sand-200 flex items-center justify-between z-10">
+                <div>
+                    <span class="text-[11px] uppercase tracking-[0.2em] text-gold-600 font-semibold">Reservations</span>
+                    <h3 class="font-serif text-3xl font-medium text-earth-900 leading-tight">Request an Appointment</h3>
+                </div>
+                <button onclick="closeBookingModal()" aria-label="Close modal" class="w-9 h-9 rounded-full bg-white border border-sand-200 flex items-center justify-center text-earth-800 hover:bg-sand-200 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Booking Form View -->
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-6 sm:p-8 space-y-5">
+                
+                <!-- Treatment / Package Selection -->
+                <div>
+                    <label for="booking-treatment" class="block text-xs font-semibold uppercase tracking-wider text-earth-800/75 mb-2">Treatment or Package *</label>
+                    <select id="booking-treatment" required class="w-full rounded-xl border border-sand-300 bg-white px-4 py-3 text-sm text-earth-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                        <option value="">Select a spa experience...</option>
+                        <optgroup label="Featured Packages">
+                            <option value="Half-Day Sanctuary Package (R1 250)">Half-Day Sanctuary Package — R1 250</option>
+                            <option value="Couples Romance Ritual (R1 890)">Couples Romance Ritual (For Two) — R1 890</option>
+                            <option value="Signature Full Body & Head Massage (R720)">Signature Full Body & Head Massage — R720</option>
+                        </optgroup>
+                        <optgroup label="Massages">
+                            <option value="Swedish Full Body Massage (R520)">Swedish Full Body Massage (60 min) — R520</option>
+                            <option value="Hot Stone Therapy (R620)">Hot Stone Therapy (60 min) — R620</option>
+                            <option value="Aromatherapy Massage (R580)">Aromatherapy Massage (60 min) — R580</option>
+                            <option value="Indian Head & Scalp Massage (R280)">Indian Head & Scalp Massage (30 min) — R280</option>
+                        </optgroup>
+                        <optgroup label="Facials">
+                            <option value="Hydrating Classic Facial (R550)">Hydrating Classic Facial (60 min) — R550</option>
+                            <option value="Deep Cleanse Purifying Facial (R620)">Deep Cleanse Purifying Facial (60 min) — R620</option>
+                            <option value="Express Glow Facial (R350)">Express Glow Facial (30 min) — R350</option>
+                        </optgroup>
+                        <optgroup label="Body & Hands/Feet">
+                            <option value="Botanical Body Scrub & Wrap (R650)">Botanical Body Scrub & Wrap (60 min) — R650</option>
+                            <option value="Luxury Spa Pedicure (R340)">Luxury Spa Pedicure (60 min) — R340</option>
+                            <option value="Classic Spa Manicure (R280)">Classic Spa Manicure (45 min) — R280</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Date & Time Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="booking-date" class="block text-xs font-semibold uppercase tracking-wider text-earth-800/75 mb-2">Preferred Date *</label>
+                        <input id="booking-date" type="date" required class="w-full rounded-xl border border-sand-300 bg-white px-4 py-3 text-sm text-earth-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                    </div>
+                    <div>
+                        <label for="booking-time" class="block text-xs font-semibold uppercase tracking-wider text-earth-800/75 mb-2">Preferred Time *</label>
+                        <select id="booking-time" required class="w-full rounded-xl border border-sand-300 bg-white px-4 py-3 text-sm text-earth-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                            <option value="09:00 AM">09:00 AM</option>
+                            <option value="10:30 AM">10:30 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="03:30 PM">03:30 PM</option>
+                            <option value="05:00 PM">05:00 PM (Thu–Sat)</option>
+                            <option value="06:30 PM">06:30 PM (Thu–Sat)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Guests & Phone -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="booking-guests" class="block text-xs font-semibold uppercase tracking-wider text-earth-800/75 mb-2">Number of Guests *</label>
+                        <select id="booking-guests" required class="w-full rounded-xl border border-sand-300 bg-white px-4 py-3 text-sm text-earth-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests (Couple / Friends)</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="booking-phone" class="block text-xs font-semibold uppercase tracking-wider text-earth-800/75 mb-2">Phone Number *</label>
+                        <input id="booking-phone" type="tel" required placeholder="e.g. 082 123 4567" class="w-full rounded-xl border border-sand-300 bg-white px-4 py-3 text-sm text-earth-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                    </div>
+                </div>
+
+                <!-- Guest Name -->
+                <div>
+                    <label for="booking-name" class="block text-xs font-semibold uppercase tracking-wider text-earth-800/75 mb-2">Full Name *</label>
+                    <input id="booking-name" type="text" required placeholder="Your full name" class="w-full rounded-xl border border-sand-300 bg-white px-4 py-3 text-sm text-earth-900 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                </div>
+
+                <p class="text-xs text-earth-800/60 leading-relaxed">
+                    This is a booking request. Our Essenwood reception team will call or message you shortly to confirm availability. For immediate assistance, call <strong>031 207 3364</strong>.
+                </p>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-sage-600 hover:bg-sage-700 text-white font-medium py-3.5 rounded-full shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                    <span>Confirm Booking Request</span>
+                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                </button>
+            </form>
+
+            <!-- Instant Confirmation State (Hidden by default) -->
+            <div id="booking-confirmation" class="hidden p-8 text-center space-y-5 fade-in">
+                <div class="w-16 h-16 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center mx-auto">
+                    <i data-lucide="check" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h4 class="font-serif text-3xl font-medium text-earth-900 mb-2">Request Received</h4>
+                    <p class="text-sm text-earth-800/75 max-w-sm mx-auto leading-relaxed">
+                        Thank you, <span id="confirm-name" class="font-semibold text-earth-900"></span>! We have received your request at Heaven on Earth Day Spa.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-sand-200 p-5 text-left text-sm space-y-2.5">
+                    <div class="flex justify-between gap-4">
+                        <span class="text-earth-800/60">Experience:</span>
+                        <span id="confirm-treatment" class="font-medium text-earth-900 text-right"></span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-earth-800/60">Date & Time:</span>
+                        <span id="confirm-datetime" class="font-medium text-earth-900 text-right"></span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-earth-800/60">Guests:</span>
+                        <span id="confirm-guests" class="font-medium text-earth-900 text-right"></span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-earth-800/60">Contact:</span>
+                        <span id="confirm-phone" class="font-medium text-earth-900 text-right"></span>
+                    </div>
+                </div>
+
+                <p class="text-xs text-earth-800/60">
+                    Need to update your time? Call us on <a href="tel:0312073364" class="text-sage-700 font-semibold">031 207 3364</a>.
+                </p>
+
+                <button onclick="closeBookingModal()" class="bg-sage-600 hover:bg-sage-700 text-white text-sm font-medium px-8 py-3 rounded-full transition-colors">
+                    Done
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Signature Treatments Data
+        const treatmentsData = [
+            {
+                name: "Swedish Full Body Massage",
+                category: "Massage",
+                duration: "60 min",
+                price: "R520",
+                description: "Long, flowing strokes designed to improve circulation, release muscle tension, and promote deep calm."
+            },
+            {
+                name: "Hot Stone Therapy",
+                category: "Massage",
+                duration: "60 min",
+                price: "R620",
+                description: "Heated basalt stones melt away stubborn knots while grounding the nervous system."
+            },
+            {
+                name: "Aromatherapy Massage",
+                category: "Massage",
+                duration: "60 min",
+                price: "R580",
+                description: "Bespoke essential oil blends paired with rhythmic pressure to uplift or soothe the senses."
+            },
+            {
+                name: "Indian Head & Scalp Massage",
+                category: "Massage",
+                duration: "30 min",
+                price: "R280",
+                description: "Targeted pressure across the neck, shoulders, and scalp to relieve headaches and mental fatigue."
+            },
+            {
+                name: "Hydrating Classic Facial",
+                category: "Facials",
+                duration: "60 min",
+                price: "R550",
+                description: "Deeply nourishing cleanse, gentle exfoliation, calming mask, and facial massage for luminous skin."
+            },
+            {
+                name: "Deep Cleanse Purifying Facial",
+                category: "Facials",
+                duration: "60 min",
+                price: "R620",
+                description: "Clarifying treatment with steam and gentle extractions to balance, detoxify, and refresh."
+            },
+            {
+                name: "Express Glow Facial",
+                category: "Facials",
+                duration: "30 min",
+                price: "R350",
+                description: "A revitalizing pick-me-up tailored to brighten dull skin when you're short on time."
+            },
+            {
+                name: "Botanical Body Scrub & Wrap",
+                category: "Body & Hands/Feet",
+                duration: "60 min",
+                price: "R650",
+                description: "Silky sugar exfoliation followed by a warm, mineral-rich wrap to soften and restore skin."
+            },
+            {
+                name: "Luxury Spa Pedicure",
+                category: "Body & Hands/Feet",
+                duration: "60 min",
+                price: "R340",
+                description: "Warm herbal foot soak, heel smoothing, exfoliation, massage, and your choice of polish."
+            },
+            {
+                name: "Classic Spa Manicure",
+                category: "Body & Hands/Feet",
+                duration: "45 min",
+                price: "R280",
+                description: "Cuticle care, gentle shaping, nourishing hand massage, and a flawless finish."
+            }
+        ];
+
+        // Render Treatments Grid
+        function renderTreatments(filterCategory = "All") {
+            const grid = document.getElementById("treatments-grid");
+            const filtered = filterCategory === "All"
+                ? treatmentsData
+                : treatmentsData.filter(item => item.category === filterCategory);
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl p-6 border border-sand-200/80 hover:border-sage-500/50 hover:shadow-md transition-all flex flex-col justify-between gap-4 fade-in">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-2">
+                            <h3 class="font-serif text-2xl font-semibold text-earth-900 leading-snug">${item.name}</h3>
+                            <span class="font-serif text-2xl font-semibold text-sage-700 shrink-0">${item.price}</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-gold-600 font-medium mb-3">
+                            <span class="inline-flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${item.duration}
+                            </span>
+                            <span>•</span>
+                            <span>${item.category}</span>
+                        </div>
+                        <p class="text-sm text-earth-800/75 leading-relaxed">${item.description}</p>
+                    </div>
+                    <div class="pt-3 border-t border-sand-100 flex justify-end">
+                        <button onclick="openBookingModal('${item.name} (${item.price})')" class="text-sm font-medium text-sage-700 hover:text-sage-800 inline-flex items-center gap-1.5 group">
+                            <span>Book Treatment</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+
+            // Re-initialize Lucide icons for dynamically added elements
+            lucide.createIcons();
+        }
+
+        // Category Filter Tab Click Handling
+        document.querySelectorAll(".filter-tab").forEach(tab => {
+            tab.addEventListener("click", () => {
+                document.querySelectorAll(".filter-tab").forEach(btn => {
+                    btn.classList.remove("bg-sage-600", "text-white", "shadow-sm");
+                    btn.classList.add("bg-white", "text-earth-800", "border", "border-sand-200");
+                });
+                tab.classList.remove("bg-white", "text-earth-800", "border", "border-sand-200");
+                tab.classList.add("bg-sage-600", "text-white", "shadow-sm");
+
+                renderTreatments(tab.getAttribute("data-category"));
+            });
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            menu.classList.toggle("hidden");
+        }
+
+        // Booking Modal Controls
+        function openBookingModal(treatmentValue = "", guests = 1) {
+            const modal = document.getElementById("booking-modal");
+            const form = document.getElementById("booking-form");
+            const confirmation = document.getElementById("booking-confirmation");
+            const treatmentSelect = document.getElementById("booking-treatment");
+            const guestsSelect = document.getElementById("booking-guests");
+            const dateInput = document.getElementById("booking-date");
+
+            // Reset view
+            form.classList.remove("hidden");
+            confirmation.classList.add("hidden");
+
+            // Pre-select treatment & guests if passed
+            if (treatmentValue) {
+                treatmentSelect.value = treatmentValue;
+            }
+            guestsSelect.value = String(guests);
+
+            // Set minimum date to today
+            const today = new Date().toISOString().split("T")[0];
+            dateInput.min = today;
+            if (!dateInput.value) {
+                dateInput.value = today;
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+            lucide.createIcons();
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById("booking-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        // Handle Booking Form Submission
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            const treatment = document.getElementById("booking-treatment").value;
+            const date = document.getElementById("booking-date").value;
+            const time = document.getElementById("booking-time").value;
+            const guests = document.getElementById("booking-guests").value;
+            const name = document.getElementById("booking-name").value.trim();
+            const phone = document.getElementById("booking-phone").value.trim();
+
+            // Populate confirmation card
+            document.getElementById("confirm-name").textContent = name;
+            document.getElementById("confirm-treatment").textContent = treatment;
+            document.getElementById("confirm-datetime").textContent = `${date} at ${time}`;
+            document.getElementById("confirm-guests").textContent = `${guests} ${guests === "1" ? "Guest" : "Guests"}`;
+            document.getElementById("confirm-phone").textContent = phone;
+
+            // Show confirmation state
+            document.getElementById("booking-form").classList.add("hidden");
+            document.getElementById("booking-confirmation").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        // Initialize on Load
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+            renderTreatments("All");
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
